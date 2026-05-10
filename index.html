@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vēsma Dūmkalna — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1917;
+    --ink-muted: #6b6860;
+    --ink-faint: #9e9b96;
+    --rule: #e2dfd9;
+    --paper: #faf9f7;
+    --paper-warm: #f4f1eb;
+    --accent: #2a4d3e;
+    --accent-light: #e8f0ec;
+    --tag-bg: #edeae3;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,249,247,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 7rem 2rem 5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--ink-muted);
+    font-weight: 300;
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    line-height: 1.65;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    background: var(--tag-bg);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* MAIN LAYOUT */
+  .page-body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 4.5rem 0 0;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 4rem;
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section h2 {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+
+  p {
+    color: var(--ink-muted);
+    margin-bottom: 1.1rem;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  p:last-child { margin-bottom: 0; }
+
+  strong { color: var(--ink); font-weight: 500; }
+
+  /* PROCESS STEPS */
+  .process-steps {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 0 1.5rem;
+    position: relative;
+  }
+  .step:not(:last-child) .step-line {
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: -1px;
+    width: 1px;
+    background: var(--rule);
+  }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+  }
+  .step-body {
+    padding-bottom: 2.5rem;
+  }
+  .step-body h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    padding-top: 8px;
+  }
+  .step-body p {
+    font-size: 15px;
+    margin-bottom: 0.75rem;
+  }
+
+  /* THINKING CALLOUT */
+  .thinking {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .thinking-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .thinking p {
+    font-size: 14px;
+    color: #2e5044;
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  /* QUOTE */
+  blockquote {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 2rem 0;
+  }
+  blockquote cite {
+    display: block;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-top: 0.75rem;
+    font-weight: 400;
+  }
+
+  /* PERSONA CARD */
+  .persona-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin: 2rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .persona-header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .persona-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 22px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .persona-name { font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+  .persona-title { font-size: 13px; color: var(--ink-faint); margin: 0; }
+  .persona-field h4 {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.35rem;
+  }
+  .persona-field p {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* AI TOOL TABLE */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .tool-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+  }
+  .tool-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+  .tool-desc {
+    font-size: 13px;
+    color: var(--ink-faint);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* FEATURE LIST */
+  .feature-list {
+    margin: 1.5rem 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .feature-list li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    font-size: 15px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+  .feature-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 400;
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  /* REFLECTION BLOCK */
+  .reflection-item {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .reflection-item:first-child { border-top: none; padding-top: 0; }
+  .reflection-item h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .reflection-item p {
+    font-size: 15px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 13px;
+  }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  footer a:hover { color: white; }
+  footer .footer-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: white;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ANIM */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero > *:nth-child(4) { animation-delay: 0.35s; }
+
+  @media (max-width: 600px) {
+    .persona-card { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Vēsma Dūmkalna</span>
+  <ul class="nav-links">
+    <li><a href="#project">Project</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <p class="hero-eyebrow">Digital Learning Portfolio · 2024</p>
+  <h1>The <em>Digital Guardian</em><br>for Autonomy</h1>
+  <p class="hero-sub">A design thinking project exploring how AI and legal technology can protect a person's independence — even when they can no longer speak for themselves.</p>
+  <div class="hero-meta">
+    <span class="tag">Design Thinking</span>
+    <span class="tag">AI-assisted Learning</span>
+    <span class="tag">LegalTech</span>
+    <span class="tag">User Research</span>
+    <span class="tag">Prototyping</span>
+    <span class="tag">Silver Economy</span>
+  </div>
+</section>
+
+<div class="page-body">
+
+  <!-- ABOUT THE PROJECT -->
+  <section class="section" id="project">
+    <p class="section-label">The project</p>
+    <h2>Why this project?</h2>
+    <p>
+      This project started from a very human question: <strong>what happens to the decisions that matter most to you, when you are no longer able to make them?</strong> The question touches everyone eventually — but it hits hardest for people who live alone, without a close family network to step in.
+    </p>
+    <p>
+      The challenge I set for myself was to work through a full design thinking cycle — from empathy and problem definition all the way to a testable prototype — using AI tools as genuine thinking partners at every stage. This is the story of how that unfolded.
+    </p>
+
+    <!-- PERSONA -->
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar">A</div>
+        <div>
+          <p class="persona-name">Anna</p>
+          <p class="persona-title">50 years old · Teacher · Riga, Latvia</p>
+        </div>
+      </div>
+      <div class="persona-field">
+        <h4>Daily life</h4>
+        <p>Lives alone, no children. Morning yoga, long daily walks. Reads scientific literature on ageing and nutrition.</p>
+      </div>
+      <div class="persona-field">
+        <h4>Core values</h4>
+        <p>Self-determination, rational planning, aesthetic minimalism. Black, white, grey — in her clothes and in her thinking.</p>
+      </div>
+      <div class="persona-field">
+        <h4>The fear</h4>
+        <p>Not death itself — but losing control. A sudden trauma that lands her in a care home she never chose.</p>
+      </div>
+      <div class="persona-field">
+        <h4>Her words</h4>
+        <p><em>"My will. My rules."</em></p>
+      </div>
+    </div>
+
+    <div class="thinking">
+      <p class="thinking-label">Why this persona?</p>
+      <p>Anna is not a helpless figure. She is sharp, active, and already preparing. I chose her precisely because she challenges our default image of who "needs" care technology. The design challenge only became interesting once I stopped seeing her as a vulnerable person and started seeing her as someone who wants a system — not a caretaker.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <p class="section-label">The process</p>
+    <h2>From a hunch to a prototype</h2>
+    <p>The full design thinking cycle played out across six distinct moves. Each one involved a deliberate choice about which AI tool to use — and why. Here is the thinking behind each step.</p>
+
+    <div class="process-steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <h3>Mapping the landscape with Perplexity</h3>
+          <p>Before talking to any user, I needed to understand what already exists. I asked Perplexity to search for Latvian startups and platforms dealing with digital legacy and "last will" storage.</p>
+          <div class="thinking">
+            <p class="thinking-label">Why Perplexity here?</p>
+            <p>Perplexity cites its sources and is built for factual research queries. I wanted to know what was real — not what a language model might hallucinate about the Latvian LegalTech scene. The answer turned out to be instructive: no private startup exists. The system runs through notaries and the public testament registry. That gap became part of the brief.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <h3>Building the interview guide with Gemini</h3>
+          <p>I asked Gemini to generate a semi-structured interview guide for a conversation with Anna — 5 to 7 questions designed to surface stories, not opinions.</p>
+          <div class="thinking">
+            <p class="thinking-label">The prompt design</p>
+            <p>I was specific: start broad and warm, progress to pain points, include follow-up probes built around "why?" I asked for questions that invite storytelling, not yes/no answers. Gemini became my methodological sparring partner — I did not accept the first output, I refined it in conversation until the questions felt genuinely curious rather than clinical.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <h3>Synthesising Anna's story</h3>
+          <p>From the interview, a clear picture emerged. Anna's independence is not merely physical — it is <strong>juridical sovereignty</strong>. The ability to lock her front door from the inside. She does not want comfort; she wants a system that is legally watertight and invisible in daily life.</p>
+          <blockquote>
+            "Independence for Anna is not just a physical capability — it is the right to determine the terms of her own life, even in a crisis moment."
+            <cite>— Interview synthesis, NotebookLM</cite>
+          </blockquote>
+          <div class="thinking">
+            <p class="thinking-label">A bias I had to correct</p>
+            <p>Early in the process, Gemini kept framing Anna as fragile — words like "needs assistance", "is vulnerable." This was a stereotype at work. I pushed back explicitly in my prompts, insisting that Anna be described as capable and intentional. That correction was not a small thing. It changed the entire design direction.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <h3>The "How might we?" — generating solutions</h3>
+          <p>With the persona clear, I formulated the design challenge: <em>How might we create a digital guardian for Anna that guarantees her chosen way of life, even if she can temporarily no longer represent herself?</em></p>
+          <p>I put this same challenge to three different AI models simultaneously — and compared what each brought.</p>
+          <ul class="feature-list">
+            <li><strong>ChatGPT</strong> proposed a layered ecosystem: a Living Will Protocol, an AI executor, an autonomy contract network, and a discreet daily sensor system.</li>
+            <li><strong>Claude</strong> added a legal foundation layer (LifeSignal Vault), a peer guardian network (Guardian DAO), and a visible identity card (Autonomy Passport) so that in a medical emergency, Anna is not an anonymous patient.</li>
+            <li><strong>Gemini</strong> synthesised these into a Smart Legal Vault — technology and legal instruments working together, always on, never visible unless needed.</li>
+          </ul>
+          <div class="thinking">
+            <p class="thinking-label">Why use three models?</p>
+            <p>Each model has a personality. Claude, for instance, kept grounding its suggestions in legal logic — asking what happens in court, not just what works in an app. That instinct was exactly right for this problem. Using multiple models as a creative panel gives you a wider solution space than any single tool can.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <h3>Prototyping in Bolt.new</h3>
+          <p>The best ideas were handed to Bolt.new with a very precise prompt. The app — named <strong>Autonomy OS</strong> — had to feel like Anna: monochrome, minimal, no unnecessary noise.</p>
+          <p>Three core features were defined:</p>
+          <ul class="feature-list">
+            <li><strong>Dead Man's Switch</strong> — integrated with iOS alarm dismissal. If Anna's morning alarm is not turned off by 08:30, the app sends a gentle prompt. By 09:30 with no response, her chosen Sponsor is notified automatically.</li>
+            <li><strong>Sponsor Network</strong> — a peer-to-peer mutual guardianship model. Anna is both protected and protector. She watches over someone else in the network, giving her purpose rather than just dependency.</li>
+            <li><strong>Legal Core + QR access</strong> — a locally encrypted vault with a locked-screen QR code that any paramedic can scan without a password to see blood type, critical instructions, and a Sponsor contact.</li>
+          </ul>
+          <div class="thinking">
+            <p class="thinking-label">Where the colour palette came from</p>
+            <p>When building Anna's persona, I noted that she dresses in black, white, and grey. Gemini, remembering that detail, applied those exact tones to the app's UI specification without me asking. It also flagged that she wears glasses — so high contrast and a clean, uncluttered layout were not optional. The user's own life became the design brief.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>Testing through role-play simulation</h3>
+          <p>Without real users available, I simulated five different user types interacting with the prototype. The method was role-play: I acted as Anna running through her morning routine and responding to system notifications.</p>
+          <p>Three critical improvements surfaced from this round:</p>
+          <ul class="feature-list">
+            <li>A snooze function is essential — users must not feel trapped by the system's rhythm.</li>
+            <li>The QR code integration needs clearer explanation of how it interacts with Latvian e-health protocols.</li>
+            <li>A backup Sponsor is needed in case the primary Sponsor themselves becomes incapacitated — and ethical guidelines for Sponsors in difficult situations.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AI TOOLS -->
+  <section class="section">
+    <p class="section-label">Tools used</p>
+    <h2>The AI toolkit — and why it was distributed</h2>
+    <p>Different tools were chosen deliberately for different tasks. Using one tool for everything would have been easier — but would have produced narrower thinking.</p>
+    <div class="tool-grid">
+      <div class="tool-card">
+        <p class="tool-name">Gemini + NotebookLM</p>
+        <p class="tool-desc">Primary thinking partner for persona work, prompt refinement, and synthesis. Connected to Google Drive for a unified workspace.</p>
+      </div>
+      <div class="tool-card">
+        <p class="tool-name">Perplexity AI</p>
+        <p class="tool-desc">Factual research on the Latvian LegalTech landscape. Chosen for its source-citing approach to grounding claims.</p>
+      </div>
+      <div class="tool-card">
+        <p class="tool-name">Claude AI</p>
+        <p class="tool-desc">"How might we?" solutions. Stood out for instinctively grounding ideas in legal logic rather than just technical possibility.</p>
+      </div>
+      <div class="tool-card">
+        <p class="tool-name">ChatGPT</p>
+        <p class="tool-desc">"How might we?" solutions. Strong on systemic, multi-layer thinking and ecosystem design.</p>
+      </div>
+      <div class="tool-card">
+        <p class="tool-name">Bolt.new</p>
+        <p class="tool-desc">Prototype creation and iteration. Received a highly specific prompt and produced a working interface concept.</p>
+      </div>
+      <div class="tool-card">
+        <p class="tool-name">Gamma + Napkin AI</p>
+        <p class="tool-desc">Presentation and visual output. Gamma for slide structure, Napkin AI for infographic-style visuals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION -->
+  <section class="section" id="reflection">
+    <p class="section-label">Reflection</p>
+    <h2>What I actually learned</h2>
+
+    <div class="reflection-item">
+      <h3>AI tools do not replace critical thinking — they stress-test it</h3>
+      <p>The most valuable moments in this project were not when a tool gave me a good answer. They were when a tool gave me a stereotyped or shallow answer and I had to push back. Catching that Gemini was framing a 50-year-old woman as diminished and helpless required me to know what I was looking for. The quality of the output is inseparable from the quality of the prompt-writer behind it.</p>
+    </div>
+
+    <div class="reflection-item">
+      <h3>Distributed tools produce richer solutions</h3>
+      <p>Running the same design challenge through three different AI models and comparing results was one of the most effective research moves in the project. Each model brought a different instinct — legal, systemic, technological. Synthesis across them was more interesting than any single response.</p>
+    </div>
+
+    <div class="reflection-item">
+      <h3>The details you share become design decisions</h3>
+      <p>Mentioning that Anna wears glasses, or that she dresses in monochrome — these felt like small biographical details. But Gemini remembered them and folded them into the UI specification. It is a reminder that context is not background noise. In AI-assisted design, it becomes the brief.</p>
+    </div>
+
+    <div class="reflection-item">
+      <h3>The honest concern</h3>
+      <p>These tools are already indispensable in my daily practice — for structuring ideas, drafting, researching, iterating. But that very ease creates a responsibility. The risk is not that AI will replace thinking. The risk is that it makes not-thinking much more comfortable. Staying alert to that pull — choosing to think when thinking is harder — is the real skill to keep.</p>
+    </div>
+
+    <blockquote>
+      "The main challenge going forward will be maintaining the balance between the convenience AI offers and the temptation to be lazy — not letting technology fully replace personal critical judgement."
+      <cite>— From the project reflection</cite>
+    </blockquote>
+  </section>
+
+</div>
+
+<footer>
+  <span class="footer-name">Vēsma Dūmkalna</span>
+  <p>Learning &amp; Development Specialist · Digital Learning</p>
+  <p style="margin-top: 1rem;">
+    <a href="https://www.linkedin.com/in/" target="_blank">Connect on LinkedIn →</a>
+  </p>
+</footer>
+
+</body>
+</html>
